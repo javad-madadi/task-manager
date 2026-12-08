@@ -34,3 +34,5 @@ addTaskBtn.addEventListener("click", function () {
 
   taskInput.value = "";
 });
+
+//TODO : add task priority feature
