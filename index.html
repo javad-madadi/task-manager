@@ -1,35 +1,38 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Task Manager</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
     <header>
-        <h1>My Task Manager</h1>
-        <p>Organize your work and manage your daily tasks.</p>
+      <h1>My Task Manager</h1>
+      <p>Organize your work and manage your daily tasks.</p>
     </header>
 
     <main>
-        <section>
-            <h2>Welcome Back!</h2>
-            <p>Keep track of your tasks and stay productive.</p>
-            <button id="add-task-btn">Add New Task</button>
-        </section>
+      <section>
+        <h2>Welcome Back!</h2>
+        <p>Keep track of your tasks and stay productive.</p>
+      </section>
 
-        <section>
-            <h2>My Tasks</h2>
-            <ul id="task-list">
-                <li>Learn Git basics</li>
-                <li>Practice Docker</li>
-            </ul>
-        </section>
+      <section>
+        <h2>My Tasks</h2>
+
+        <div>
+          <input type="text" id="task-input" placeholder="Enter a new task" />
+          <button id="add-task-btn">Add Task</button>
+        </div>
+
+        <ul id="task-list">
+          <li>Learn Git basics</li>
+          <li>Practice Docker</li>
+        </ul>
+      </section>
     </main>
 
     <script src="js/app.js"></script>
-</body>
+  </body>
 </html>
