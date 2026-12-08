@@ -29,6 +29,18 @@ addTaskBtn.addEventListener("click", function () {
     taskTitle.classList.toggle("completed");
   });
 
+  // Edit task
+  const editBtn = document.createElement("button");
+  editBtn.textContent = "Edit";
+
+  editBtn.addEventListener("click", function () {
+    const newText = prompt("Edit your task:", taskTitle.textContent);
+
+    if (newText !== null && newText.trim() !== "") {
+      taskTitle.textContent = newText.trim();
+    }
+  });
+
   // Delete task
   const deleteBtn = document.createElement("button");
   deleteBtn.textContent = "Delete";
@@ -37,13 +49,13 @@ addTaskBtn.addEventListener("click", function () {
     newTask.remove();
   });
 
+  // Append elements to task
   newTask.appendChild(taskTitle);
   newTask.appendChild(priorityLabel);
+  newTask.appendChild(editBtn);
   newTask.appendChild(deleteBtn);
 
   taskList.appendChild(newTask);
 
   taskInput.value = "";
 });
-
-//TODO : add task priority feature
