@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - name: Get repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check project files
         run: |
@@ -23,4 +23,3 @@ jobs:
           test -f css/style.css
           test -f js/app.js
           echo "All project files exist!"
-
