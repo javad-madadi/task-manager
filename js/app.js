@@ -2,7 +2,8 @@ const taskInput = document.getElementById("task-input");
 const addTaskBtn = document.getElementById("add-task-btn");
 const taskList = document.getElementById("task-list");
 const taskPriority = document.getElementById("task-priority");
-
+const priorityFilter = document.getElementById("priority-filter");
+const searchInput = document.getElementById("search-input");
 addTaskBtn.addEventListener("click", function () {
   const taskText = taskInput.value.trim();
 
@@ -58,4 +59,38 @@ addTaskBtn.addEventListener("click", function () {
   taskList.appendChild(newTask);
 
   taskInput.value = "";
+});
+
+priorityFilter.addEventListener("change", function () {
+  const selectedPriority = priorityFilter.value;
+
+  const tasks = taskList.querySelectorAll("li");
+
+  tasks.forEach(function (task) {
+    const priorityLabel = task.querySelector(".priority");
+
+    if (selectedPriority === "all") {
+      task.style.display = "list-item";
+    } else if (priorityLabel.textContent.toLowerCase() === selectedPriority) {
+      task.style.display = "list-item";
+    } else {
+      task.style.display = "none";
+    }
+  });
+});
+
+searchInput.addEventListener("input", function () {
+  const searchText = searchInput.value.toLowerCase().trim();
+
+  const tasks = taskList.querySelectorAll("li");
+
+  tasks.forEach(function (task) {
+    const taskTitle = task.querySelector("span").textContent.toLowerCase();
+
+    if (taskTitle.includes(searchText)) {
+      task.style.display = "list-item";
+    } else {
+      task.style.display = "none";
+    }
+  });
 });
