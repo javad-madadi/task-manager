@@ -20,6 +20,6 @@ jobs:
       - name: Check project files
         run: |
           test -f index.html
-          test -f css/style.css
+          test -f css/missing.css
           test -f js/app.js
           echo "All project files exist!"
