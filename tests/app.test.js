@@ -33,4 +33,16 @@ describe("Task Search Test", () => {
     const result = searchTasks(tasks, "");
     expect(result).toHaveLength(4);
   });
+
+  it("should return empty array when search text is null", () => {
+    const result = searchTasks(tasks, null);
+
+    expect(result).toHaveLength(0);
+  });
+
+  it("should return empty array when search text is a number", () => {
+    const result = searchTasks(tasks, 123);
+
+    expect(result).toHaveLength(0);
+  });
 });

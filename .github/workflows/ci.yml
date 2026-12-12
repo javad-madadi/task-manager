@@ -31,6 +31,9 @@ jobs:
       - name: Run Automated Tests
         run: npm run test:run
 
+      - name: Check Code Coverage
+        run: npm run coverage
+
       - name: Check project files
         run: |
           test -f index.html

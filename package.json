@@ -6,7 +6,8 @@
   "scripts": {
     "test": "vitest",
     "lint": "eslint .",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "coverage": "vitest run --coverage --coverage.reporter=html"
   },
   "repository": {
     "type": "git",
@@ -22,6 +23,7 @@
   "homepage": "https://github.com/javad-madadi/task-manager#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "vitest": "^5.1.2"
