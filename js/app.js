@@ -94,5 +94,3 @@ searchInput.addEventListener("input", function () {
     }
   });
 });
-
-const unusedVariable = "test";
