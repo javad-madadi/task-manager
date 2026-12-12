@@ -28,6 +28,9 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Run Automated Tests
+        run: npm run test:run
+
       - name: Check project files
         run: |
           test -f index.html
