@@ -19,8 +19,10 @@ describe("Task Search Test", () => {
 
   it("should ignore uppercase and lowercase differences", () => {
     const result = searchTasks(tasks, "docker");
-  });
 
+    expect(result).toHaveLength(1);
+    expect(result[0].title).toBe("Learn Docker");
+  });
   it("should return empty array when no tasks matches", () => {
     const result = searchTasks(tasks, "Python");
 
