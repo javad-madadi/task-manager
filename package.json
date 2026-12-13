@@ -23,9 +23,11 @@
   "homepage": "https://github.com/javad-madadi/task-manager#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
+    "jsdom": "^31.2.0",
     "vitest": "^5.1.2"
   }
 }

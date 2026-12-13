@@ -11,5 +11,6 @@ export default defineConfig({
         lines: 100,
       },
     },
+    environment: "jsdom",
   },
 });
