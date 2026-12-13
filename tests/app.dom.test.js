@@ -5,7 +5,7 @@ import { initTaskManager } from "../js/app.js";
 import fs from "node:fs";
 import path from "node:path";
 
-const html = fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+const html = fs.readFileSync(path.resolve("index.html"), "utf8");
 
 let promptMock;
 
@@ -196,7 +196,6 @@ describe("Task Manager DOM Tests", () => {
       .spyOn(window, "prompt")
       .mockReturnValue("Updated task");
 
-    const freshDocument = document.implementation.createHTMLDocument();
     const container = document.createElement("div");
     container.innerHTML = html;
     document.body.replaceChildren(...container.children);
