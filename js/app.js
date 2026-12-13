@@ -67,36 +67,30 @@ export function initTaskManager(
   });
 
   // Filter tasks by priority
-  priorityFilter.addEventListener("change", function () {
+  function filterTasks() {
     const selectedPriority = priorityFilter.value;
+    const searchText = searchInput.value.toLowerCase().trim();
+
     const tasks = taskList.querySelectorAll("li");
 
     tasks.forEach(function (task) {
       const priorityLabel = task.querySelector(".priority");
-
-      if (selectedPriority === "all") {
-        task.style.display = "list-item";
-      } else if (priorityLabel.textContent.toLowerCase() === selectedPriority) {
-        task.style.display = "list-item";
-      } else {
-        task.style.display = "none";
-      }
-    });
-  });
-
-  // Search tasks
-  searchInput.addEventListener("input", function () {
-    const searchText = searchInput.value.toLowerCase().trim();
-    const tasks = taskList.querySelectorAll("li");
-
-    tasks.forEach(function (task) {
       const taskTitle = task.querySelector("span").textContent.toLowerCase();
 
-      if (taskTitle.includes(searchText)) {
+      const matchesPriority =
+        selectedPriority === "all" ||
+        priorityLabel.textContent.toLowerCase() === selectedPriority;
+
+      const matchesSearch = taskTitle.includes(searchText);
+
+      if (matchesPriority && matchesSearch) {
         task.style.display = "list-item";
       } else {
         task.style.display = "none";
       }
     });
-  });
+  }
+
+  priorityFilter.addEventListener("change", filterTasks);
+  searchInput.addEventListener("input", filterTasks);
 }
