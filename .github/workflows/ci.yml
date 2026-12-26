@@ -1,4 +1,4 @@
-name: Task Manager CI
+name: Task Manager CI/CD
 
 on:
   push:
@@ -8,6 +8,13 @@ on:
   pull_request:
     branches:
       - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   check-project:
@@ -40,3 +47,29 @@ jobs:
           test -f css/style.css
           test -f js/app.js
           echo "All project files exist!"
+
+  deploy:
+    needs: check-project
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload project files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
